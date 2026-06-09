@@ -1,0 +1,119 @@
+{
+  "collections": {
+    "users": {
+      "path": "/users/{userId}",
+      "description": "Registered farmers, traders, and admin users.",
+      "fields": {
+        "uid": "String (required, matches userId)",
+        "phoneNumber": "String (required)",
+        "displayName": "String",
+        "district": "String (e.g., Theni, Pollachi, Thanjavur)",
+        "preferredLanguage": "String (default: ta, other: en)",
+        "preferredFarmingCrops": "Array of Strings (e.g. ['Cardamom', 'Pepper'])",
+        "role": "String (values: 'farmer', 'trader', 'staff', 'admin')",
+        "createdAt": "Timestamp (required)",
+        "isVerified": "Boolean (default: false)"
+      }
+    },
+    "crop_prices": {
+      "path": "/crop_prices/{priceId}",
+      "description": "Daily real-time localized crop price telemetry.",
+      "fields": {
+        "id": "String (required)",
+        "cropNameEn": "String (required, e.g. Cardamom, Pepper, Coconut)",
+        "cropNameTa": "String (required, e.g. ஏலக்காய், மிளகு, தேங்காய்)",
+        "districtEn": "String (required, e.g. Theni (Bodi), Coimbatore)",
+        "districtTa": "String (required, e.g. தேனி (போடி), கோயம்புத்தூர்)",
+        "pricePerKg": "Number (required)",
+        "highPrice": "Number",
+        "lowPrice": "Number",
+        "date": "String (formatted YYYY-MM-DD)",
+        "trend": "String ('UP' | 'DOWN' | 'STABLE')",
+        "changePercent": "Number",
+        "updatedBy": "String (UID of staff or system)"
+      },
+      "indexes": [
+        {
+          "fields": ["cropNameEn", "date"],
+          "order": ["ASCENDING", "DESCENDING"]
+        }
+      ]
+    },
+    "buyers": {
+      "path": "/buyers/{buyerId}",
+      "description": "Local traders, agro-exporters, and FPO profiles.",
+      "fields": {
+        "id": "String (required)",
+        "nameTa": "String (required)",
+        "nameEn": "String (required)",
+        "company": "String (required)",
+        "phone": "String (required)",
+        "district": "String (required)",
+        "cropInterests": "Array of Strings (e.g. ['Pepper', 'Cardamom'])",
+        "isVerified": "Boolean (default: false)",
+        "rating": "Number (0.0 to 5.0)",
+        "userId": "String (UID owner)"
+      }
+    },
+    "chat_history": {
+      "path": "/chat_history/{chatId}",
+      "description": "History of conversational queries with Gemini AI advisor.",
+      "fields": {
+        "id": "String (required)",
+        "userId": "String (required)",
+        "query": "String (required)",
+        "reply": "String (required)",
+        "hasAudio": "Boolean (default: false)",
+        "cropContext": "String (optional, e.g. Cardamom)",
+        "timestamp": "Timestamp"
+      },
+      "indexes": [
+        {
+          "fields": ["userId", "timestamp"],
+          "order": ["ASCENDING", "DESCENDING"]
+        }
+      ]
+    },
+    "market_alerts": {
+      "path": "/market_alerts/{alertId}",
+      "description": "Broadcast notifications for dynamic market conditions, disease outbreaks, etc.",
+      "fields": {
+        "id": "String (required)",
+        "titleTa": "String (required)",
+        "titleEn": "String (required)",
+        "descriptionTa": "String (required)",
+        "descriptionEn": "String (required)",
+        "type": "String ('MARKET_SPIKE' | 'DISEASE_OUTFALL' | 'WEATHER_ALERT')",
+        "cropName": "String",
+        "timestamp": "Timestamp"
+      }
+    },
+    "notifications": {
+      "path": "/notifications/{notificationId}",
+      "description": "Personalized notifications and push reminders for individual users.",
+      "fields": {
+        "id": "String (required)",
+        "recipientId": "String (required, matching user UID)",
+        "title": "String (required)",
+        "body": "String (required)",
+        "read": "Boolean (default: false)",
+        "type": "String",
+        "timestamp": "Timestamp"
+      }
+    },
+    "diagnoses": {
+      "path": "/diagnoses/{diagnosisId}",
+      "description": "User-submitted pest/infection diagnostic requests with AI reports.",
+      "fields": {
+        "id": "String (required)",
+        "userId": "String (required)",
+        "cropName": "String (required)",
+        "imageUrl": "String (Cloud Storage path)",
+        "userProblemDescription": "String",
+        "aiReport": "String (Gemini-generated analysis)",
+        "status": "String ('PENDING' | 'RESOLVED')",
+        "createdAt": "Timestamp"
+      }
+    }
+  }
+}

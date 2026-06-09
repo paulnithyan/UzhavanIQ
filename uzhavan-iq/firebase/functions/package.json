@@ -1,0 +1,14 @@
+{
+  "name": "uzhavan-iq-functions",
+  "description": "Serverless backend routines for Uzhavan IQ: Push alerts, Crop-triggers, and Agri AI pipelines.",
+  "version": "1.0.0",
+  "main": "index.js",
+  "engines": {
+    "node": "18"
+  },
+  "dependencies": {
+    "firebase-admin": "^11.8.0",
+    "firebase-functions": "^4.3.1"
+  },
+  "private": true
+}
